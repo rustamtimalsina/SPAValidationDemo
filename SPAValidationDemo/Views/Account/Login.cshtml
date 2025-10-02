@@ -1,0 +1,76 @@
+﻿@model SPAValidationDemo.Models.User
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<h2>Login Form</h2>
+
+<form asp-action="Login" method="post" id="loginForm">
+    <div>
+        <label>Username:</label>
+        <input asp-for="Username" id="username" />
+        <span style="color:red" id="userError"></span>
+    </div>
+    <div>
+        <label>Password:</label>
+        <input asp-for="Password" id="password" type="password" />
+        <span style="color:red" id="passError"></span>
+    </div>
+    <button type="submit">Login</button>
+</form>
+
+<p style="color:red" id="error">@ViewBag.Error</p>
+<p style="color:green">@ViewBag.Message</p>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            // 👉 Instant validation for Username
+            $("#username").blur(function () {
+                if ($(this).val().trim() === "") {
+                    $("#userError").text("Username is required!");
+                    $(this).css("border", "2px solid red");
+                } else {
+                    $("#userError").text("");
+                    $(this).css("border", "");
+                }
+            });
+
+            // 👉 Instant validation for Password
+            $("#password").blur(function () {
+                if ($(this).val().trim() === "") {
+                    $("#passError").text("Password is required!");
+                    $(this).css("border", "2px solid red");
+                } else {
+                    $("#passError").text("");
+                    $(this).css("border", "");
+                }
+            });
+
+            // 👉 Final validation on form submit
+            $("#loginForm").submit(function (e) {
+                let user = $("#username").val().trim();
+                let pass = $("#password").val().trim();
+                let valid = true;
+
+                if (user === "") {
+                    $("#userError").text("Username is required!");
+                    $("#username").css("border", "2px solid red");
+                    valid = false;
+                }
+                if (pass === "") {
+                    $("#passError").text("Password is required!");
+                    $("#password").css("border", "2px solid red");
+                    valid = false;
+                }
+
+                if (!valid) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+}
