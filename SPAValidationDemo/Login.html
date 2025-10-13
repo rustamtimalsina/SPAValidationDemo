@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Validation</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #74ABE2, #5563DE);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            width: 350px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            background: #5563DE;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+            button:hover {
+                background: #3c4cc9;
+            }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            display: block;
+        }
+
+        .success {
+            color: green;
+            font-weight: 500;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Login Form</h2>
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="Username">
+            <span class="error" id="userError"></span>
+
+            <input type="password" id="password" placeholder="Password">
+            <span class="error" id="passError"></span>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="success" id="successMsg" style="display:none;">Login successful!</p>
+        <button id="logoutBtn" style="display:none;">Sign Out</button>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $("#loginForm").submit(function (event) {
+                event.preventDefault();
+
+                $("#userError").text("");
+                $("#passError").text("");
+
+                let username = $("#username").val().trim();
+                let password = $("#password").val().trim();
+                let valid = true;
+
+                if (username === "") {
+                    $("#userError").text("Username is required");
+                    valid = false;
+                }
+                if (password === "") {
+                    $("#passError").text("Password is required");
+                    valid = false;
+                }
+
+                if (valid) {
+                    $("#loginForm").hide();
+                    $("#successMsg").fadeIn();
+                    $("#logoutBtn").fadeIn();
+                }
+            });
+
+            $("#logoutBtn").click(function () {
+                $("#loginForm").fadeIn();
+                $("#successMsg").hide();
+                $("#logoutBtn").hide();
+                $("#username").val("");
+                $("#password").val("");
+            });
+        });
+    </script>
+
+</body>
+</html>
